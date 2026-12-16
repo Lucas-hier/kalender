@@ -1,0 +1,4 @@
+kalender.db
+kalender.db-*
+__pycache__/
+*.pyc
