@@ -43,7 +43,7 @@ def init():
 # shortcut: sessions live in memory, a restart logs everyone out.
 sessions = {}
 
-STYLE = """<!DOCTYPE html><html lang="de"><meta charset="utf-8"><style>
+STYLE = """<!DOCTYPE html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>
 :root{color-scheme:dark}
 html{background:#161616}
 body{font:15px system-ui;color:#eee;max-width:MAXpx;margin:15vh auto;padding:0 12px}

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kalender</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2Ij48cmVjdCB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiIgcng9IjQwIiBmaWxsPSIjMWUxZTFlIi8+PHJlY3QgeD0iNTAiIHk9IjYyIiB3aWR0aD0iMTU2IiBoZWlnaHQ9IjE0NiIgcng9IjE0IiBmaWxsPSJub25lIiBzdHJva2U9IiNlNGU0ZTQiIHN0cm9rZS13aWR0aD0iMTIiLz48cGF0aCBkPSJNNTAgMTA4aDE1Nk05MiA0MnYzOE0xNjQgNDJ2MzgiIHN0cm9rZT0iI2U0ZTRlNCIgc3Ryb2tlLXdpZHRoPSIxMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHJlY3QgeD0iMTQyIiB5PSIxNDQiIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgcng9IjYiIGZpbGw9IiM1YjhkZWYiLz48L3N2Zz4K">
 <style>
@@ -49,6 +50,18 @@
   .karte strong { font-size: 28px; font-weight: 600; }
   .karte.breit strong { font-size: 52px; font-weight: 400; font-variant-numeric: tabular-nums; }
   .karte small { color: var(--mu); overflow-wrap: anywhere; }
+  @media (max-width: 600px) {
+    body { margin-top: 8px; padding: 0 6px 60px; }
+    input:not([type=checkbox], [type=radio]), textarea { font-size: 16px; min-width: 0; } /* below 16px iOS zooms on focus */
+    button { min-height: 44px; }
+    #nav button { padding: 8px 6px; font-size: 14px; }
+    #grid { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
+    .tag { min-height: 64px; padding: 4px 2px; }
+    .tag span { font-size: 10px; padding-left: 2px; text-overflow: clip; }
+    #home { grid-template-columns: 1fr 1fr; }
+    .karte { min-width: 0; min-height: 100px; padding: 12px; }
+    .karte.breit strong { font-size: 40px; }
+  }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 
