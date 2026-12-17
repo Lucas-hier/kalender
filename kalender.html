@@ -50,13 +50,41 @@
   .karte strong { font-size: 28px; font-weight: 600; }
   .karte.breit strong { font-size: 52px; font-weight: 400; font-variant-numeric: tabular-nums; }
   .karte small { color: var(--mu); overflow-wrap: anywhere; }
+  /* Aussehen */
+  body { background: radial-gradient(900px 420px at 50% -120px, color-mix(in srgb, var(--c) 18%, transparent), transparent) no-repeat, var(--bg); }
+  button, input, textarea { border-radius: 10px; }
+  nav { gap: 4px; padding: 5px; background: var(--fl); border: 1px solid var(--li); border-radius: 14px; }
+  nav button, nav button:hover { border: 0; border-radius: 10px; padding: 8px 14px; }
+  nav button:hover { background: var(--ho); }
+  nav button.an, nav button.an:hover { background: var(--c); color: #fff; font-weight: 600; }
+  h1 { font-size: 28px; font-weight: 700; letter-spacing: -.5px; }
+  header button { min-width: 42px; }
+  #grid { gap: 6px; }
+  #grid > b { padding: 4px 0; text-transform: uppercase; letter-spacing: 1px; font-size: 11px; }
+  .tag { border-radius: 12px; padding: 6px; }
+  .tag:hover { transform: translateY(-2px); box-shadow: 0 6px 16px #0003; border-color: var(--c); }
+  .tag { transition: transform .15s, box-shadow .15s, border-color .15s; }
+  .tag i { font-style: normal; font-weight: 600; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; }
+  .tag:nth-child(7n+6) i, .tag:nth-child(7n) i { color: var(--mu); }
+  .tag.heute { background: color-mix(in srgb, var(--c) 12%, var(--fl)); }
+  .tag.heute i { background: var(--c); color: #fff; }
+  .tag span { border: 0; border-radius: 5px; padding: 1px 6px; background: color-mix(in srgb, var(--c) 22%, transparent); }
+  .karte { border-radius: 16px; }
+  .karte:hover { border-color: var(--c); }
+  .karte.breit { background: linear-gradient(135deg, color-mix(in srgb, var(--c) 30%, var(--fl)), var(--fl) 70%); }
+  .karte:not(.breit) strong { color: var(--c); }
+  dialog { border-radius: 16px; padding: 20px; box-shadow: 0 20px 60px #0007; }
+  #sachen li, #settings label { border-radius: 10px; }
   @media (max-width: 600px) {
     body { margin-top: 8px; padding: 0 6px 60px; }
     input:not([type=checkbox], [type=radio]), textarea { font-size: 16px; min-width: 0; } /* below 16px iOS zooms on focus */
     button { min-height: 44px; }
     #nav button { padding: 8px 6px; font-size: 14px; }
     #grid { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
-    .tag { min-height: 64px; padding: 4px 2px; }
+    .tag { min-height: 64px; padding: 4px 2px; border-radius: 8px; }
+    #grid { gap: 2px; }
+    #nav button { padding: 8px 6px; }
+    h1 { font-size: 20px; }
     .tag span { font-size: 10px; padding-left: 2px; text-overflow: clip; }
     #home { grid-template-columns: 1fr 1fr; }
     .karte { min-width: 0; min-height: 100px; padding: 12px; }
@@ -157,7 +185,8 @@ function zeigen(dir) {
   for (let i = offset(y, m); i--;) g.append(document.createElement('div'));
   for (let t = 1; t <= new Date(y, m + 1, 0).getDate(); t++) {
     const d = new Date(y, m, t), k = key(d);
-    const b = Object.assign(document.createElement('button'), { className: 'tag', textContent: t });
+    const b = Object.assign(document.createElement('button'), { className: 'tag' });
+    b.append(Object.assign(document.createElement('i'), { textContent: t }));
     b.style.setProperty('--i', t);
     if (k === key(new Date())) b.classList.add('heute');
     for (const e of daten[k] || []) b.append(Object.assign(document.createElement('span'), { textContent: (e.zeit + ' ' + e.text).trim() }));
